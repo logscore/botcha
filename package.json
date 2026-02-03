@@ -1,0 +1,99 @@
+{
+  "name": "@logscore/botcha",
+  "version": "1.0.0",
+  "description": "LLM verification through logic-based challenges",
+  "keywords": [
+    "anti-human",
+    "captcha",
+    "challenge",
+    "bot-verification",
+    "logic-puzzle",
+    "verification"
+  ],
+  "license": "MIT",
+  "author": "logscore",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/logscore/botcha"
+  },
+  "bugs": {
+    "url": "https://github.com/logscore/botcha/issues"
+  },
+  "homepage": "https://github.com/logscore/botcha#readme",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./challenges/ownership": {
+      "types": "./dist/challenge/ownership/index.d.ts",
+      "import": "./dist/challenge/ownership/index.js"
+    },
+    "./storage": {
+      "types": "./dist/storage/index.d.ts",
+      "import": "./dist/storage/index.js"
+    },
+    "./storage/memory": {
+      "types": "./dist/storage/memory.d.ts",
+      "import": "./dist/storage/memory.js"
+    },
+    "./storage/redis": {
+      "types": "./dist/storage/redis.d.ts",
+      "import": "./dist/storage/redis.js"
+    },
+    "./storage/postgres": {
+      "types": "./dist/storage/postgres.d.ts",
+      "import": "./dist/storage/postgres.js"
+    },
+    "./storage/sqlite": {
+      "types": "./dist/storage/sqlite.d.ts",
+      "import": "./dist/storage/sqlite.js"
+    },
+    "./storage/mysql": {
+      "types": "./dist/storage/mysql.d.ts",
+      "import": "./dist/storage/mysql.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "check": "ultracite fix",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "nanoid": "^5.1.5"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "7.6.13",
+    "@types/node": "22.15.21",
+    "@types/pg": "8.16.0",
+    "@types/ioredis": "5.0.0",
+    "typescript": "5.9.3",
+    "ultracite": "7.1.3"
+  },
+  "peerDependencies": {
+    "better-sqlite3": "12.6.2",
+    "ioredis": "5.9.2",
+    "mysql2": "3.16.2",
+    "pg": "8.18.0"
+  },
+  "peerDependenciesMeta": {
+    "ioredis": {
+      "optional": true
+    },
+    "pg": {
+      "optional": true
+    },
+    "better-sqlite3": {
+      "optional": true
+    },
+    "mysql2": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}
