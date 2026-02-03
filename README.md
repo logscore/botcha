@@ -8,6 +8,10 @@ AI verification through logic-based challenges. Botcha generates complex ownersh
 npm install @logscore/botcha
 ```
 
+## LLM Quick Start
+
+To get your coding gent up to speed as fast as possible, we recommend asking it to read `node_modules/@logscore/botcha/skills.md` and follow the instructions.
+
 ### Optional Storage Adapters
 
 You can use any storage adapter that implements the `StorageAdapter` interface. By default, Botcha uses an in-memory storage adapter. FOr production, we recommend using Redis or PostgreSQL.
