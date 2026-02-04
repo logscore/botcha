@@ -17,7 +17,7 @@ import {
 } from "./errors.js";
 import { MemoryStorage } from "./storage/memory.js";
 
-const DEFAULT_EXPIRATION_MS = 5_000;
+const DEFAULT_EXPIRATION_MS = 10_000;
 
 /**
  * Challenge API for creating and verifying challenges

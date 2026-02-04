@@ -53,20 +53,20 @@ export class MySQLStorage {
       return this.client;
     }
 
-    // @ts-expect-error - mysql2 is an optional peer dependency
     const mysql = await import("mysql2/promise").catch(() => {
       throw new Error(
         "mysql2 is required for MySQL storage. Please install it: bun add mysql2"
       );
     });
+    const connectionConfig = this.config.connectionString ?? {
+      database: this.config.database,
+      host: this.config.host ?? "localhost",
+      password: this.config.password,
+      port: this.config.port ?? 3306,
+      user: this.config.user,
+    };
     const connection = await mysql.createConnection(
-      this.config.connectionString ?? {
-        database: this.config.database,
-        host: this.config.host ?? "localhost",
-        password: this.config.password,
-        port: this.config.port ?? 3306,
-        user: this.config.user,
-      }
+      connectionConfig as Parameters<typeof mysql.createConnection>[0]
     );
 
     this.client = connection as unknown as {

@@ -1,5 +1,3 @@
-import type { Redis as IoRedis } from "ioredis";
-
 import type { Session } from "../types.js";
 
 import { StorageConnectionError } from "../errors.js";
@@ -23,12 +21,17 @@ export interface RedisDriver {
 
 export interface RedisStorageConfig {
   url?: string;
-  client?: IoRedis | RedisDriver;
+  client?: RedisDriver;
   keyPrefix?: string;
 }
 
+async function getRedisClass(): Promise<new (...args: unknown[]) => RedisDriver> {
+  const redisModule = await import("ioredis");
+  return redisModule.default as unknown as new (...args: unknown[]) => RedisDriver;
+}
+
 export class RedisStorage {
-  private client: IoRedis | RedisDriver | null = null;
+  private client: RedisDriver | null = null;
   private readonly keyPrefix: string;
   private readonly config: RedisStorageConfig;
 
@@ -37,7 +40,7 @@ export class RedisStorage {
     this.keyPrefix = config.keyPrefix ?? "botcha:session:";
   }
 
-  private async getClient(): Promise<IoRedis | RedisDriver> {
+  private async getClient(): Promise<RedisDriver> {
     if (this.client) {
       return this.client;
     }
@@ -47,10 +50,10 @@ export class RedisStorage {
       return this.client;
     }
 
-    const { Redis: RedisClient } = await import("ioredis");
+    const Redis = await getRedisClass();
     this.client = this.config.url
-      ? new RedisClient(this.config.url)
-      : new RedisClient();
+      ? new Redis(this.config.url)
+      : new Redis();
     return this.client;
   }
 
